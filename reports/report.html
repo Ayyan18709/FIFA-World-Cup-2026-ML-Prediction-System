@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIFA World Cup 2026 — ML Prediction System</title>
+<style>
+  :root {
+    --bg: #0A0E1A; --surface: #0D1117; --border: #1E2A3A;
+    --gold: #FFD700; --accent: #4A90D9; --text: #E8EAF0;
+    --muted: #6B7280; --green: #10B981; --red: #EF4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #0A0E1A 0%, #1a2744 50%, #0A0E1A 100%);
+           border-bottom: 2px solid var(--gold); padding: 40px 60px; text-align: center; }
+  header h1 { font-size: 2.6rem; font-weight: 800; color: var(--gold); letter-spacing: -1px; }
+  header p { font-size: 1.1rem; color: var(--muted); margin-top: 8px; }
+  .badge { display: inline-block; background: var(--accent); color: white;
+            padding: 3px 12px; border-radius: 20px; font-size: 0.75rem;
+            font-weight: 700; margin: 4px 2px; }
+  .container { max-width: 1400px; margin: 0 auto; padding: 40px 30px; }
+  .section { margin: 50px 0; }
+  h2 { font-size: 1.7rem; font-weight: 700; color: var(--gold);
+        border-left: 4px solid var(--gold); padding-left: 15px; margin-bottom: 25px; }
+  .card { background: var(--surface); border: 1px solid var(--border);
+           border-radius: 12px; padding: 25px; margin: 15px 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .stat-card { background: var(--surface); border: 1px solid var(--border);
+                border-radius: 10px; padding: 20px; text-align: center; }
+  .stat-card .value { font-size: 2rem; font-weight: 800; color: var(--gold); }
+  .stat-card .label { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+  img { max-width: 100%; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th { background: #1a2744; color: var(--gold); padding: 10px 8px;
+        text-align: left; font-weight: 700; border-bottom: 2px solid var(--border); }
+  td { padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tr:hover { background: #101828; }
+  .top3 td { color: var(--gold); }
+  .bar-fill { background: linear-gradient(90deg, var(--accent), var(--gold));
+               height: 10px; border-radius: 5px; min-width: 4px; }
+  .highlight { background: #1a2744; border-radius: 8px; padding: 15px 20px;
+                border-left: 4px solid var(--green); margin: 10px 0; }
+  .dark-horse { border-left-color: var(--accent); }
+  footer { border-top: 1px solid var(--border); padding: 30px 60px;
+            text-align: center; color: var(--muted); font-size: 0.85rem; }
+  @media (max-width: 900px) { .grid-3 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏆 FIFA World Cup 2026</h1>
+  <h1 style="font-size:1.6rem; color:white; margin-top:8px;">Machine Learning Prediction System</h1>
+  <p>100,000 Monte Carlo Simulations &nbsp;|&nbsp; 5-Model Ensemble &nbsp;|&nbsp; 48 Teams &nbsp;|&nbsp; 12 Groups</p>
+  <div style="margin-top:15px;">
+    <span class="badge">XGBoost</span><span class="badge">LightGBM</span>
+    <span class="badge">CatBoost</span><span class="badge">Random Forest</span>
+    <span class="badge">Logistic Regression</span><span class="badge">SHAP</span>
+  </div>
+  <p style="margin-top:15px; font-size:0.85rem; color:#6B7280;">
+    Generated: June 17, 2026 at 16:50
+  </p>
+</header>
+
+<div class="container">
+
+  <!-- Key Findings -->
+  <div class="section">
+    <h2>📊 Key Findings</h2>
+    <div class="grid-3">
+      <div class="stat-card">
+        <div class="value">Argentina</div>
+        <div class="label">🥇 Favourite to Win</div>
+      </div>
+      <div class="stat-card">
+        <div class="value">10.6%</div>
+        <div class="label">Championship Probability</div>
+      </div>
+      <div class="stat-card">
+        <div class="value">Argentina vs Spain</div>
+        <div class="label">Most Likely Final</div>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-top:20px;">
+      <div class="highlight">
+        <strong>🌟 Top Semifinalists:</strong> Argentina, Spain, France, Portugal
+      </div>
+      <div class="highlight dark-horse">
+        <strong>🌙 Dark Horses:</strong> England, Brazil, Netherlands, Germany, Morocco
+      </div>
+      <div class="highlight" style="border-left-color: var(--red);">
+        <strong>⚡ Upset Watch:</strong> England
+      </div>
+    </div>
+  </div>
+
+  <!-- Win Probability Chart -->
+  <div class="section">
+    <h2>🎯 Championship Win Probabilities</h2>
+    <img src="win_probability.png" alt="Win Probability Chart">
+  </div>
+
+  <!-- Stage Heatmap -->
+  <div class="section">
+    <h2>🗺️ Tournament Stage Probability Heatmap</h2>
+    <img src="stage_heatmap.png" alt="Stage Heatmap">
+  </div>
+
+  <!-- Power Radar -->
+  <div class="section">
+    <h2>📡 Team Power Profiles</h2>
+    <img src="power_radar.png" alt="Power Radar Charts">
+  </div>
+
+  <!-- Full Table -->
+  <div class="section">
+    <h2>📋 Full Probability Table — All 48 Teams</h2>
+    <div class="card" style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Team</th><th>FIFA Rank</th><th>Elo</th>
+            <th>Qualify</th><th>R32</th><th>R16</th><th>QF</th>
+            <th>SF</th><th>Final</th><th>Win %</th><th>95% CI</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr class="top3">
+            <td>🥇</td>
+            <td><strong>Argentina</strong></td>
+            <td>1</td>
+            <td>2082</td>
+            <td>100.0%</td>
+            <td>66.2%</td>
+            <td>42.8%</td>
+            <td>27.4%</td>
+            <td>17.2%</td>
+            <td>17.2%</td>
+            <td><strong>10.60%</strong></td>
+            <td>10.41% – 10.79%</td>
+        </tr>
+        <tr class="top3">
+            <td>🥈</td>
+            <td><strong>Spain</strong></td>
+            <td>2</td>
+            <td>2055</td>
+            <td>100.0%</td>
+            <td>63.8%</td>
+            <td>39.9%</td>
+            <td>24.5%</td>
+            <td>14.6%</td>
+            <td>14.6%</td>
+            <td><strong>8.47%</strong></td>
+            <td>8.30% – 8.65%</td>
+        </tr>
+        <tr class="top3">
+            <td>🥉</td>
+            <td><strong>France</strong></td>
+            <td>3</td>
+            <td>2039</td>
+            <td>100.0%</td>
+            <td>63.1%</td>
+            <td>38.8%</td>
+            <td>23.3%</td>
+            <td>13.6%</td>
+            <td>13.6%</td>
+            <td><strong>7.86%</strong></td>
+            <td>7.69% – 8.02%</td>
+        </tr>
+        <tr class="">
+            <td>4</td>
+            <td><strong>Portugal</strong></td>
+            <td>5</td>
+            <td>1999</td>
+            <td>100.0%</td>
+            <td>60.6%</td>
+            <td>35.7%</td>
+            <td>20.5%</td>
+            <td>11.5%</td>
+            <td>11.5%</td>
+            <td><strong>6.29%</strong></td>
+            <td>6.14% – 6.44%</td>
+        </tr>
+        <tr class="">
+            <td>5</td>
+            <td><strong>England</strong></td>
+            <td>4</td>
+            <td>2015</td>
+            <td>100.0%</td>
+            <td>59.5%</td>
+            <td>34.4%</td>
+            <td>19.6%</td>
+            <td>10.8%</td>
+            <td>10.8%</td>
+            <td><strong>5.96%</strong></td>
+            <td>5.82% – 6.11%</td>
+        </tr>
+        <tr class="">
+            <td>6</td>
+            <td><strong>Brazil</strong></td>
+            <td>6</td>
+            <td>1985</td>
+            <td>100.0%</td>
+            <td>59.0%</td>
+            <td>34.0%</td>
+            <td>19.0%</td>
+            <td>10.2%</td>
+            <td>10.2%</td>
+            <td><strong>5.43%</strong></td>
+            <td>5.29% – 5.57%</td>
+        </tr>
+        <tr class="">
+            <td>7</td>
+            <td><strong>Netherlands</strong></td>
+            <td>8</td>
+            <td>1968</td>
+            <td>99.9%</td>
+            <td>58.9%</td>
+            <td>33.7%</td>
+            <td>18.8%</td>
+            <td>10.3%</td>
+            <td>10.3%</td>
+            <td><strong>5.33%</strong></td>
+            <td>5.19% – 5.46%</td>
+        </tr>
+        <tr class="">
+            <td>8</td>
+            <td><strong>Germany</strong></td>
+            <td>10</td>
+            <td>1956</td>
+            <td>99.9%</td>
+            <td>58.5%</td>
+            <td>33.6%</td>
+            <td>18.6%</td>
+            <td>10.0%</td>
+            <td>10.0%</td>
+            <td><strong>5.24%</strong></td>
+            <td>5.10% – 5.38%</td>
+        </tr>
+        <tr class="">
+            <td>9</td>
+            <td><strong>Morocco</strong></td>
+            <td>7</td>
+            <td>1930</td>
+            <td>99.7%</td>
+            <td>57.2%</td>
+            <td>32.0%</td>
+            <td>17.2%</td>
+            <td>9.1%</td>
+            <td>9.1%</td>
+            <td><strong>4.72%</strong></td>
+            <td>4.59% – 4.85%</td>
+        </tr>
+        <tr class="">
+            <td>10</td>
+            <td><strong>Croatia</strong></td>
+            <td>11</td>
+            <td>1919</td>
+            <td>99.7%</td>
+            <td>57.4%</td>
+            <td>32.2%</td>
+            <td>17.4%</td>
+            <td>9.0%</td>
+            <td>9.0%</td>
+            <td><strong>4.56%</strong></td>
+            <td>4.43% – 4.69%</td>
+        </tr>
+        <tr class="">
+            <td>11</td>
+            <td><strong>Belgium</strong></td>
+            <td>9</td>
+            <td>1942</td>
+            <td>99.9%</td>
+            <td>56.4%</td>
+            <td>30.9%</td>
+            <td>16.5%</td>
+            <td>8.6%</td>
+            <td>8.6%</td>
+            <td><strong>4.31%</strong></td>
+            <td>4.18% – 4.43%</td>
+        </tr>
+        <tr class="">
+            <td>12</td>
+            <td><strong>Colombia</strong></td>
+            <td>13</td>
+            <td>1891</td>
+            <td>99.3%</td>
+            <td>52.6%</td>
+            <td>27.0%</td>
+            <td>13.3%</td>
+            <td>6.3%</td>
+            <td>6.3%</td>
+            <td><strong>2.96%</strong></td>
+            <td>2.85% – 3.06%</td>
+        </tr>
+        <tr class="">
+            <td>13</td>
+            <td><strong>Italy</strong></td>
+            <td>12</td>
+            <td>1905</td>
+            <td>91.6%</td>
+            <td>48.7%</td>
+            <td>25.0%</td>
+            <td>12.5%</td>
+            <td>6.1%</td>
+            <td>6.1%</td>
+            <td><strong>2.87%</strong></td>
+            <td>2.77% – 2.98%</td>
+        </tr>
+        <tr class="">
+            <td>14</td>
+            <td><strong>Uruguay</strong></td>
+            <td>16</td>
+            <td>1878</td>
+            <td>99.4%</td>
+            <td>52.4%</td>
+            <td>26.5%</td>
+            <td>13.1%</td>
+            <td>6.2%</td>
+            <td>6.2%</td>
+            <td><strong>2.84%</strong></td>
+            <td>2.74% – 2.94%</td>
+        </tr>
+        <tr class="">
+            <td>15</td>
+            <td><strong>Mexico</strong></td>
+            <td>14</td>
+            <td>1862</td>
+            <td>99.6%</td>
+            <td>50.9%</td>
+            <td>25.1%</td>
+            <td>11.9%</td>
+            <td>5.5%</td>
+            <td>5.5%</td>
+            <td><strong>2.40%</strong></td>
+            <td>2.30% – 2.49%</td>
+        </tr>
+        <tr class="">
+            <td>16</td>
+            <td><strong>United States</strong></td>
+            <td>17</td>
+            <td>1856</td>
+            <td>99.4%</td>
+            <td>50.4%</td>
+            <td>24.5%</td>
+            <td>11.5%</td>
+            <td>5.2%</td>
+            <td>5.2%</td>
+            <td><strong>2.35%</strong></td>
+            <td>2.26% – 2.44%</td>
+        </tr>
+        <tr class="">
+            <td>17</td>
+            <td><strong>Japan</strong></td>
+            <td>18</td>
+            <td>1839</td>
+            <td>98.6%</td>
+            <td>49.2%</td>
+            <td>23.7%</td>
+            <td>11.1%</td>
+            <td>5.0%</td>
+            <td>5.0%</td>
+            <td><strong>2.24%</strong></td>
+            <td>2.15% – 2.33%</td>
+        </tr>
+        <tr class="">
+            <td>18</td>
+            <td><strong>Switzerland</strong></td>
+            <td>19</td>
+            <td>1825</td>
+            <td>88.9%</td>
+            <td>44.5%</td>
+            <td>21.5%</td>
+            <td>9.9%</td>
+            <td>4.5%</td>
+            <td>4.5%</td>
+            <td><strong>1.86%</strong></td>
+            <td>1.78% – 1.95%</td>
+        </tr>
+        <tr class="">
+            <td>19</td>
+            <td><strong>Austria</strong></td>
+            <td>24</td>
+            <td>1798</td>
+            <td>99.4%</td>
+            <td>46.6%</td>
+            <td>21.2%</td>
+            <td>9.2%</td>
+            <td>3.9%</td>
+            <td>3.9%</td>
+            <td><strong>1.61%</strong></td>
+            <td>1.54% – 1.69%</td>
+        </tr>
+        <tr class="">
+            <td>20</td>
+            <td><strong>Norway</strong></td>
+            <td>31</td>
+            <td>1786</td>
+            <td>98.4%</td>
+            <td>45.1%</td>
+            <td>20.1%</td>
+            <td>8.7%</td>
+            <td>3.5%</td>
+            <td>3.5%</td>
+            <td><strong>1.42%</strong></td>
+            <td>1.35% – 1.49%</td>
+        </tr>
+        <tr class="">
+            <td>21</td>
+            <td><strong>Senegal</strong></td>
+            <td>15</td>
+            <td>1845</td>
+            <td>60.1%</td>
+            <td>30.2%</td>
+            <td>14.6%</td>
+            <td>6.7%</td>
+            <td>3.0%</td>
+            <td>3.0%</td>
+            <td><strong>1.36%</strong></td>
+            <td>1.29% – 1.43%</td>
+        </tr>
+        <tr class="">
+            <td>22</td>
+            <td><strong>Ecuador</strong></td>
+            <td>23</td>
+            <td>1813</td>
+            <td>77.9%</td>
+            <td>36.7%</td>
+            <td>16.5%</td>
+            <td>7.2%</td>
+            <td>3.0%</td>
+            <td>3.0%</td>
+            <td><strong>1.22%</strong></td>
+            <td>1.15% – 1.29%</td>
+        </tr>
+        <tr class="">
+            <td>23</td>
+            <td><strong>South Korea</strong></td>
+            <td>25</td>
+            <td>1753</td>
+            <td>98.7%</td>
+            <td>44.2%</td>
+            <td>19.1%</td>
+            <td>7.8%</td>
+            <td>3.1%</td>
+            <td>3.1%</td>
+            <td><strong>1.16%</strong></td>
+            <td>1.10% – 1.23%</td>
+        </tr>
+        <tr class="">
+            <td>24</td>
+            <td><strong>Turkey</strong></td>
+            <td>22</td>
+            <td>1765</td>
+            <td>97.2%</td>
+            <td>43.2%</td>
+            <td>18.4%</td>
+            <td>7.5%</td>
+            <td>3.0%</td>
+            <td>3.0%</td>
+            <td><strong>1.16%</strong></td>
+            <td>1.09% – 1.23%</td>
+        </tr>
+        <tr class="">
+            <td>25</td>
+            <td><strong>Egypt</strong></td>
+            <td>29</td>
+            <td>1713</td>
+            <td>97.3%</td>
+            <td>40.6%</td>
+            <td>16.2%</td>
+            <td>6.3%</td>
+            <td>2.4%</td>
+            <td>2.4%</td>
+            <td><strong>0.90%</strong></td>
+            <td>0.84% – 0.96%</td>
+        </tr>
+        <tr class="">
+            <td>26</td>
+            <td><strong>Canada</strong></td>
+            <td>30</td>
+            <td>1705</td>
+            <td>97.6%</td>
+            <td>39.3%</td>
+            <td>15.3%</td>
+            <td>5.6%</td>
+            <td>2.1%</td>
+            <td>2.1%</td>
+            <td><strong>0.76%</strong></td>
+            <td>0.70% – 0.81%</td>
+        </tr>
+        <tr class="">
+            <td>27</td>
+            <td><strong>Australia</strong></td>
+            <td>27</td>
+            <td>1739</td>
+            <td>55.7%</td>
+            <td>24.0%</td>
+            <td>9.8%</td>
+            <td>3.8%</td>
+            <td>1.5%</td>
+            <td>1.5%</td>
+            <td><strong>0.56%</strong></td>
+            <td>0.51% – 0.60%</td>
+        </tr>
+        <tr class="">
+            <td>28</td>
+            <td><strong>Iran</strong></td>
+            <td>20</td>
+            <td>1725</td>
+            <td>67.5%</td>
+            <td>28.1%</td>
+            <td>11.3%</td>
+            <td>4.4%</td>
+            <td>1.6%</td>
+            <td>1.6%</td>
+            <td><strong>0.56%</strong></td>
+            <td>0.51% – 0.60%</td>
+        </tr>
+        <tr class="">
+            <td>29</td>
+            <td><strong>Algeria</strong></td>
+            <td>28</td>
+            <td>1745</td>
+            <td>48.6%</td>
+            <td>20.9%</td>
+            <td>8.6%</td>
+            <td>3.5%</td>
+            <td>1.3%</td>
+            <td>1.3%</td>
+            <td><strong>0.50%</strong></td>
+            <td>0.46% – 0.54%</td>
+        </tr>
+        <tr class="">
+            <td>30</td>
+            <td><strong>Ivory Coast</strong></td>
+            <td>33</td>
+            <td>1662</td>
+            <td>65.6%</td>
+            <td>25.0%</td>
+            <td>9.1%</td>
+            <td>3.2%</td>
+            <td>1.1%</td>
+            <td>1.1%</td>
+            <td><strong>0.39%</strong></td>
+            <td>0.35% – 0.43%</td>
+        </tr>
+        <tr class="">
+            <td>31</td>
+            <td><strong>Sweden</strong></td>
+            <td>38</td>
+            <td>1685</td>
+            <td>49.9%</td>
+            <td>19.7%</td>
+            <td>7.5%</td>
+            <td>2.7%</td>
+            <td>1.0%</td>
+            <td>1.0%</td>
+            <td><strong>0.32%</strong></td>
+            <td>0.28% – 0.35%</td>
+        </tr>
+        <tr class="">
+            <td>32</td>
+            <td><strong>Czechia</strong></td>
+            <td>40</td>
+            <td>1656</td>
+            <td>57.9%</td>
+            <td>21.8%</td>
+            <td>7.8%</td>
+            <td>2.7%</td>
+            <td>0.9%</td>
+            <td>0.9%</td>
+            <td><strong>0.31%</strong></td>
+            <td>0.27% – 0.34%</td>
+        </tr>
+        <tr class="">
+            <td>33</td>
+            <td><strong>Scotland</strong></td>
+            <td>42</td>
+            <td>1673</td>
+            <td>32.7%</td>
+            <td>12.7%</td>
+            <td>4.8%</td>
+            <td>1.7%</td>
+            <td>0.6%</td>
+            <td>0.6%</td>
+            <td><strong>0.20%</strong></td>
+            <td>0.18% – 0.23%</td>
+        </tr>
+        <tr class="">
+            <td>34</td>
+            <td><strong>DR Congo</strong></td>
+            <td>46</td>
+            <td>1625</td>
+            <td>49.7%</td>
+            <td>17.8%</td>
+            <td>6.3%</td>
+            <td>2.1%</td>
+            <td>0.6%</td>
+            <td>0.6%</td>
+            <td><strong>0.19%</strong></td>
+            <td>0.16% – 0.22%</td>
+        </tr>
+        <tr class="">
+            <td>35</td>
+            <td><strong>Saudi Arabia</strong></td>
+            <td>51</td>
+            <td>1645</td>
+            <td>29.9%</td>
+            <td>11.2%</td>
+            <td>4.1%</td>
+            <td>1.4%</td>
+            <td>0.5%</td>
+            <td>0.5%</td>
+            <td><strong>0.19%</strong></td>
+            <td>0.16% – 0.21%</td>
+        </tr>
+        <tr class="">
+            <td>36</td>
+            <td><strong>Paraguay</strong></td>
+            <td>41</td>
+            <td>1693</td>
+            <td>27.1%</td>
+            <td>10.7%</td>
+            <td>4.1%</td>
+            <td>1.5%</td>
+            <td>0.5%</td>
+            <td>0.5%</td>
+            <td><strong>0.18%</strong></td>
+            <td>0.15% – 0.20%</td>
+        </tr>
+        <tr class="">
+            <td>37</td>
+            <td><strong>Ghana</strong></td>
+            <td>64</td>
+            <td>1593</td>
+            <td>37.8%</td>
+            <td>13.2%</td>
+            <td>4.3%</td>
+            <td>1.4%</td>
+            <td>0.5%</td>
+            <td>0.5%</td>
+            <td><strong>0.15%</strong></td>
+            <td>0.13% – 0.18%</td>
+        </tr>
+        <tr class="">
+            <td>38</td>
+            <td><strong>Tunisia</strong></td>
+            <td>45</td>
+            <td>1636</td>
+            <td>21.8%</td>
+            <td>8.1%</td>
+            <td>2.9%</td>
+            <td>1.0%</td>
+            <td>0.4%</td>
+            <td>0.4%</td>
+            <td><strong>0.12%</strong></td>
+            <td>0.10% – 0.14%</td>
+        </tr>
+        <tr class="">
+            <td>39</td>
+            <td><strong>Cape Verde</strong></td>
+            <td>60</td>
+            <td>1613</td>
+            <td>19.9%</td>
+            <td>7.1%</td>
+            <td>2.5%</td>
+            <td>0.9%</td>
+            <td>0.3%</td>
+            <td>0.3%</td>
+            <td><strong>0.09%</strong></td>
+            <td>0.07% – 0.10%</td>
+        </tr>
+        <tr class="">
+            <td>40</td>
+            <td><strong>Panama</strong></td>
+            <td>34</td>
+            <td>1602</td>
+            <td>24.4%</td>
+            <td>8.5%</td>
+            <td>2.9%</td>
+            <td>1.0%</td>
+            <td>0.3%</td>
+            <td>0.3%</td>
+            <td><strong>0.08%</strong></td>
+            <td>0.07% – 0.10%</td>
+        </tr>
+        <tr class="">
+            <td>41</td>
+            <td><strong>South Africa</strong></td>
+            <td>68</td>
+            <td>1553</td>
+            <td>23.6%</td>
+            <td>7.8%</td>
+            <td>2.5%</td>
+            <td>0.8%</td>
+            <td>0.2%</td>
+            <td>0.2%</td>
+            <td><strong>0.07%</strong></td>
+            <td>0.05% – 0.08%</td>
+        </tr>
+        <tr class="">
+            <td>42</td>
+            <td><strong>Uzbekistan</strong></td>
+            <td>62</td>
+            <td>1562</td>
+            <td>15.1%</td>
+            <td>5.1%</td>
+            <td>1.7%</td>
+            <td>0.5%</td>
+            <td>0.1%</td>
+            <td>0.1%</td>
+            <td><strong>0.05%</strong></td>
+            <td>0.04% – 0.07%</td>
+        </tr>
+        <tr class="">
+            <td>43</td>
+            <td><strong>Jordan</strong></td>
+            <td>55</td>
+            <td>1582</td>
+            <td>11.2%</td>
+            <td>3.9%</td>
+            <td>1.3%</td>
+            <td>0.4%</td>
+            <td>0.1%</td>
+            <td>0.1%</td>
+            <td><strong>0.04%</strong></td>
+            <td>0.03% – 0.06%</td>
+        </tr>
+        <tr class="">
+            <td>44</td>
+            <td><strong>New Zealand</strong></td>
+            <td>78</td>
+            <td>1515</td>
+            <td>12.6%</td>
+            <td>3.9%</td>
+            <td>1.2%</td>
+            <td>0.4%</td>
+            <td>0.1%</td>
+            <td>0.1%</td>
+            <td><strong>0.03%</strong></td>
+            <td>0.02% – 0.04%</td>
+        </tr>
+        <tr class="">
+            <td>45</td>
+            <td><strong>Curacao</strong></td>
+            <td>81</td>
+            <td>1535</td>
+            <td>12.4%</td>
+            <td>4.1%</td>
+            <td>1.3%</td>
+            <td>0.4%</td>
+            <td>0.1%</td>
+            <td>0.1%</td>
+            <td><strong>0.03%</strong></td>
+            <td>0.02% – 0.04%</td>
+        </tr>
+        <tr class="">
+            <td>46</td>
+            <td><strong>Haiti</strong></td>
+            <td>82</td>
+            <td>1499</td>
+            <td>12.1%</td>
+            <td>3.8%</td>
+            <td>1.2%</td>
+            <td>0.3%</td>
+            <td>0.1%</td>
+            <td>0.1%</td>
+            <td><strong>0.03%</strong></td>
+            <td>0.02% – 0.04%</td>
+        </tr>
+        <tr class="">
+            <td>47</td>
+            <td><strong>Qatar</strong></td>
+            <td>35</td>
+            <td>1573</td>
+            <td>11.0%</td>
+            <td>3.7%</td>
+            <td>1.2%</td>
+            <td>0.4%</td>
+            <td>0.1%</td>
+            <td>0.1%</td>
+            <td><strong>0.03%</strong></td>
+            <td>0.02% – 0.04%</td>
+        </tr>
+        <tr class="">
+            <td>48</td>
+            <td><strong>Iraq</strong></td>
+            <td>72</td>
+            <td>1526</td>
+            <td>11.1%</td>
+            <td>3.6%</td>
+            <td>1.1%</td>
+            <td>0.3%</td>
+            <td>0.1%</td>
+            <td>0.1%</td>
+            <td><strong>0.02%</strong></td>
+            <td>0.01% – 0.03%</td>
+        </tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SHAP Feature Importance -->
+  <div class="section">
+    <h2>🔍 SHAP Feature Importance</h2>
+    <div class="card" style="overflow-x:auto;">
+      <table>
+        <thead><tr><th>Feature</th><th>Importance</th><th>Mean |SHAP|</th></tr></thead>
+        <tbody>
+        <tr>
+            <td>Elo Difference</td>
+            <td><div class="bar-fill" style="width:100%"></div></td>
+            <td>0.4419</td>
+        </tr>
+        <tr>
+            <td>Neutral Venue</td>
+            <td><div class="bar-fill" style="width:18%"></div></td>
+            <td>0.0807</td>
+        </tr>
+        <tr>
+            <td>Away Elo Rating</td>
+            <td><div class="bar-fill" style="width:17%"></div></td>
+            <td>0.0745</td>
+        </tr>
+        <tr>
+            <td>Away Star Power</td>
+            <td><div class="bar-fill" style="width:15%"></div></td>
+            <td>0.0664</td>
+        </tr>
+        <tr>
+            <td>Away xG / 90</td>
+            <td><div class="bar-fill" style="width:14%"></div></td>
+            <td>0.0631</td>
+        </tr>
+        <tr>
+            <td>Home xG / 90</td>
+            <td><div class="bar-fill" style="width:14%"></div></td>
+            <td>0.0631</td>
+        </tr>
+        <tr>
+            <td>Home Star Power</td>
+            <td><div class="bar-fill" style="width:14%"></div></td>
+            <td>0.0616</td>
+        </tr>
+        <tr>
+            <td>Home Elo Rating</td>
+            <td><div class="bar-fill" style="width:13%"></div></td>
+            <td>0.0587</td>
+        </tr>
+        <tr>
+            <td>Rank Difference</td>
+            <td><div class="bar-fill" style="width:13%"></div></td>
+            <td>0.0581</td>
+        </tr>
+        <tr>
+            <td>Home Possession %</td>
+            <td><div class="bar-fill" style="width:12%"></div></td>
+            <td>0.0519</td>
+        </tr>
+        <tr>
+            <td>Away WC History</td>
+            <td><div class="bar-fill" style="width:8%"></div></td>
+            <td>0.0362</td>
+        </tr>
+        <tr>
+            <td>Home Offensive Strength</td>
+            <td><div class="bar-fill" style="width:8%"></div></td>
+            <td>0.0333</td>
+        </tr>
+        <tr>
+            <td>Away FIFA Rank</td>
+            <td><div class="bar-fill" style="width:6%"></div></td>
+            <td>0.0269</td>
+        </tr>
+        <tr>
+            <td>Home FIFA Rank</td>
+            <td><div class="bar-fill" style="width:6%"></div></td>
+            <td>0.0249</td>
+        </tr>
+        <tr>
+            <td>Away Offensive Strength</td>
+            <td><div class="bar-fill" style="width:5%"></div></td>
+            <td>0.0242</td>
+        </tr></tbody>
+      </table>
+    </div>
+    <img src='shap/shap_summary.png' alt='SHAP Summary'>
+  </div>
+
+</div>
+
+<footer>
+  <p>FIFA World Cup 2026 ML Prediction System &nbsp;|&nbsp;
+     Powered by XGBoost · LightGBM · CatBoost · SHAP &nbsp;|&nbsp;
+     100,000 Monte Carlo Simulations</p>
+  <p style="margin-top:8px;">⚠️ This is a probabilistic forecast. Football is unpredictable — upsets happen!</p>
+</footer>
+</body>
+</html>

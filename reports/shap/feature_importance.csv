@@ -1,0 +1,27 @@
+feature,mean_abs_shap
+Elo Difference,0.4418902
+Neutral Venue,0.08065785
+Away Elo Rating,0.07454183
+Away Star Power,0.066376254
+Away xG / 90,0.06309987
+Home xG / 90,0.06308932
+Home Star Power,0.061635476
+Home Elo Rating,0.058665458
+Rank Difference,0.058050327
+Home Possession %,0.051907234
+Away WC History,0.03620894
+Home Offensive Strength,0.033278707
+Away FIFA Rank,0.026872005
+Home FIFA Rank,0.024868732
+Away Offensive Strength,0.024232022
+Home WC History,0.02308178
+Home Defensive Strength,0.01931151
+Away Pressure Score,0.016646517
+Away Defensive Strength,0.015551033
+Away Chemistry,0.012376849
+Home Pressure Score,0.011845299
+Home Coach Score,0.010042733
+Home Chemistry,0.009189781
+Home Penalty %,0.007979943
+Away Coach Score,0.006782234
+Away Penalty %,0.005787688
