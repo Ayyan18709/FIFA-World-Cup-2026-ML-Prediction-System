@@ -204,7 +204,7 @@ This is a probabilistic forecast based on historical data, current Elo ratings, 
 
 ## 👤 Author
 
-**Zayan**  
+**Ayyan**  
 Built with Python, ML, and a love for football analytics.
 
 ---
